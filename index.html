@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel & Restaurant</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    header{
+      background-image: url(12.jpeg);
+      background-size: cover;
+      background-position: center;
+      text-align:center;
+      color:white;
+      padding:25px;
+    }
+    nav{
+      background:#006666;
+      text-align:center;
+      padding:12px;
+    }
+    nav a{
+      color:white;
+      margin:0 15px;
+      text-decoration:none;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    nav a:hover{
+      text-decoration:underline;
+    }
+
+    /* ========= PAGE CONTROL ========== */
+    section{ 
+      display:none;
+      width:90%;
+      margin:25px auto;
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+    .active{display:block;}
+
+    h2{color:#008080;}
+
+    /* Booking Form */
+    input,select,textarea,button{
+      width:100%;
+      padding:10px;
+      margin:6px 0;
+      border-radius:5px;
+      border:1px solid #ccc;
+    }
+    button{
+      background:#008080;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+    button:hover{
+      background:#006666;
+    }
+
+    /* Gallery */
+    .gallery img{
+      width:24%;
+      border-radius:8px;
+      margin:3px;
+    }
+
+    footer{
+      background:#008080;
+      text-align:center;
+      color:white;
+      padding:15px;
+      margin-top:30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Hotel & Restaurant</h1>
+  <p>Relax • Enjoy • Stay with Us</p>
+</header>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('rooms')">Rooms</a>
+  <a onclick="showPage('restaurant')">Restaurant</a>
+  <a onclick="showPage('gallery')">Gallery</a>
+  <a onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="active">
+  <h2>Welcome</h2>
+  <p>Experience luxury, comfort, and excellent dining — all in one place.</p>
+</section>
+
+<!-- ===== ROOMS + BOOKING INCLUDED ===== -->
+<section id="rooms">
+  <h2>Our Rooms</h2>
+
+  <h3>Standard Room</h3>
+  <img src="7.jpeg" width="300">
+  <p>₱2,500 per night</p><br>
+
+  <h3>Deluxe Room</h3>
+  <img src="8.jpeg" width="300">
+  <p>₱4,000 per night</p><br>
+
+  <h3>Family Suite</h3>
+  <img src="9.jpeg" width="300">
+  <p>₱6,000 per night</p><br>
+
+  <hr><h2>Book A Room</h2>
+
+  <form onsubmit="bookRoom(event)">
+    <label>Check-in Date:</label>
+    <input type="date" required>
+
+    <label>Check-out Date:</label>
+    <input type="date" required>
+
+    <label>No. of Guests:</label>
+    <select>
+      <option>1</option><option>2</option>
+      <option>3</option><option>4+</option>
+    </select>
+
+    <label>Room Type:</label>
+    <select required>
+      <option>Standard</option>
+      <option>Deluxe</option>
+      <option>Family Suite</option>
+    </select>
+
+    <button type="submit">Confirm Booking</button>
+  </form>
+</section>
+
+<!-- ===== RESTAURANT ===== -->
+<section id="restaurant">
+  <h2>Restaurant Menu</h2>
+  <img src="11.webp" width="350">
+  <p>Fresh seafood • Local dishes • Affordable meals</p>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="1.jpeg">
+    <img src="2.jpeg">
+    <img src="3.jpeg">
+    <img src="4.jpeg">
+    <img src="5.jpeg">
+    <img src="6.jpeg">
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>📍 Surigao del Norte<br>
+     📞 +63 912 345 6789<br>
+     ✉ HotRest@example.com</p>
+</section>
+
+<footer>© 2025 Hotel & Restaurant</footer>
+
+<script>
+function showPage(page){
+  document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+}
+
+function bookRoom(event){
+  event.preventDefault();
+  alert("Booking Confirmed! Thank you for choosing us.");
+}
+</script>
+
+</body>
+</html>
